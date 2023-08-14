@@ -4,11 +4,11 @@ Thank you for considering contributing to our project! Every contribution helps 
 
 All forms of contributions are welcome:
 
-- Bug Reports: If you come across a bug or an issue, please help us by reporting it. Clear bug reports with steps to reproduce the issue are incredibly helpful.
-- Bug Fixes: If you're able to identify and fix a bug or an issue, you're encouraged to submit a pull request with your solution. Please follow the guidelines mentioned below.
-- Feature Requests: If you have ideas for new features or improvements, don't hesitate to share them. You can open an issue to discuss your ideas.
-- Code Contributions: Adding new features or making enhancements to existing code is a valuable contribution. Please ensure your code adheres to the guidelines mentioned in the next section.
-- Documentation Improvements: Clear and comprehensive documentation is essential. If you find areas where documentation could be enhanced or clarified, feel free to submit updates.
+- Bug Reports.
+- Bug Fixes.
+- Feature Requests.
+- Code Contributions.
+- Documentation Improvements.
 
 ## Submitting Changes
 
