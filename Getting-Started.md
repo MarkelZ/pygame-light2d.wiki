@@ -124,7 +124,7 @@ We will now render the scene. For that, we start by clearing the screen with col
     lights_engine.clear(255, 255, 255)
 ```
 
-Now, render the first sprite in the background at position (40, 30):
+Now, render the first sprite in the background at position (40, 50):
 
 ```py
     lights_engine.render_texture(
