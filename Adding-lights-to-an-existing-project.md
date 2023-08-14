@@ -1,0 +1,1 @@
+This section will cover how to add lighting effects to an already existing project.
