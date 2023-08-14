@@ -4,11 +4,10 @@ Thank you for considering contributing to our project! Every contribution helps 
 
 All forms of contributions are welcome:
 
-- Bug Reports.
-- Bug Fixes.
-- Feature Requests.
-- Code Contributions.
-- Documentation Improvements.
+- Bug Reports: If you encounter a bug or notice something that needs improvement, please let us know by creating an issue in the [issue tracker](https://github.com/MarkelZ/pygame-light2d/issues).
+- Code Contributions: You can directly contribute by fixing bugs or implementing new features. Check our list of [open issues](https://github.com/MarkelZ/pygame-light2d/issues) to see if there's something you'd like to work on.
+- Feature Requests: If you have ideas for new features or improvements, don't hesitate to share them. You can open an issue in the [issue tracker](https://github.com/MarkelZ/pygame-light2d/issues).
+- Documentation Improvements: If you notice any gaps, inconsistencies, or areas that need improvement in our documentation, you can help by submitting a pull request to update it.
 
 ## Submitting Changes
 
