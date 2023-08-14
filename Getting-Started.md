@@ -1,8 +1,8 @@
 This section will guide you through creating a pixel-art game with 2D lighting.
 
-If you prefer examining a working example, take a look at the [`examples/`](examples/) directory.
+If you prefer examining a working example, take a look at the [`examples/`](https://github.com/MarkelZ/pygame-light2d/tree/main/examples) directory.
 
-To install `pygame-light2d`, follow the installation instructions in the README file.
+To install `pygame-light2d`, follow the installation instructions in the [`README.md`](https://github.com/MarkelZ/pygame-light2d) file.
 
 We will start by importing `pygame`, as well as some components from `pygame-light2d`:
 
@@ -158,5 +158,5 @@ Finally, we update the `pygame` display:
 
 If everything went right, you should now have a working template for your game! 
 
-If you encounter any issues, refer to [`examples/example1.py`](examples/example1.py).
+If you encounter any issues, refer to [`examples/example1.py`](https://github.com/MarkelZ/pygame-light2d/blob/main/examples/example1.py).
 It contains very similar code to what has been shown in this guide.
