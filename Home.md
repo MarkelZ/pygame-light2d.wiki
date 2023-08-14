@@ -1,0 +1,1 @@
+Welcome to the pygame-light2d wiki!
