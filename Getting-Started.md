@@ -49,7 +49,9 @@ Set the ambient light to 50% brightness:
 lights_engine.set_ambient(128, 128, 128, 128)
 ```
 
-Textures are loaded through the lighting engine. Let's load two sprites named `sprite1.png` and `sprite2.png` from the `assets/` directory:
+Let's now make a new folder named `assets/` in the folder where our program is currently located. We can add two sprites in `assets/`, say `sprite1.png` and `sprite2.png`.
+
+Textures are loaded through the lighting engine:
 
 ```py
 sprite1 = lights_engine.load_texture('assets/sprite1.png')
