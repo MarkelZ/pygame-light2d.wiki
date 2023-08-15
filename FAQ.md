@@ -1,3 +1,7 @@
+## How do I add lights to a project that already exists?
+
+Check out the wiki entry [Adding lights to an existing project](https://github.com/MarkelZ/pygame-light2d/wiki/Adding-lights-to-an-existing-project).
+
 ## How to get harder/softer shadows?
 
 Shadow softness is given by the variable `shadow_blur_radius` in `LightingEngine`. By default, this variable is set to 5. 
