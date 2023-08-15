@@ -23,3 +23,7 @@ lights_engine.set_aomap_filter((pl2d.NEAREST, pl2d.NEAREST))
 ## How can I use a camera together with the lighting engine?
 
 TODO
+
+## Does the alpha value of a light's color matter?
+
+TODO
