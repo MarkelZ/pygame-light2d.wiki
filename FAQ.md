@@ -4,13 +4,13 @@ Shadow softness is given by the variable `shadow_blur_radius` in `LightingEngine
 
 - The higher the value of this variable is, the softer shadows will look. Note that increasing the value of this variable also increases the computational cost. 
 
-If you want to have very soft shadows, it is more efficient to downscale the resolution of the lightmap instead when initializing the engine. That is, set the `lightmap_res` argument to a lower resolution when constructing the lighting engine.
+  If you want to have very soft shadows, it is more efficient to downscale the resolution of the lightmap instead when initializing the engine. That is, set the `lightmap_res` argument to a lower resolution when constructing the lighting engine.
 
 - For harder shadows, decrease the value of `shadow_blur_radius`. 
 
-For fully hard shadows, you want to set it to 1. If the lightmap is downscaled, it will still have some blur to it.
+  For fully hard shadows, you want to set it to 1. If the lightmap is downscaled, it will still have some blur to it.
 
-If you want pixel-perfect shadows, you need to do the following:
+  If you want pixel-perfect shadows, you need to do the following:
 
 ```py
 lights_engine.set_aomap_filter((pl2d.NEAREST, pl2d.NEAREST))
