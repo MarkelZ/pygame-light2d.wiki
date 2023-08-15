@@ -6,9 +6,9 @@ Shadow softness is given by the variable `shadow_blur_radius` in `LightingEngine
 
   If you want to have very soft shadows, it is more efficient to instead downscale the resolution of the lightmap when initializing the engine. That is, set the `lightmap_res` argument to a lower resolution when constructing the lighting engine.
 
-- For harder shadows, decrease the value of `shadow_blur_radius`. 
+- For harder shadows, decrease the value of `shadow_blur_radius`. For fully hard shadows, you want to set it to 1. 
 
-  For fully hard shadows, you want to set it to 1. If the lightmap is downscaled, it will still have some blur to it.
+  Keep in mind that if the lightmap has a lower resolution than the screen, it will still have some blur to it due to upscaling.
 
   If you want pixel-perfect shadows, you need to do the following:
 
