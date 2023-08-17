@@ -1,8 +1,8 @@
-## How do I add lights to a project that already exists?
+# How do I add lights to a project that already exists?
 
 Check out the wiki entry [Adding lights to an existing project](https://github.com/MarkelZ/pygame-light2d/wiki/Adding-lights-to-an-existing-project).
 
-## How to get harder/softer shadows?
+# How to get harder/softer shadows?
 
 Shadow softness is given by the variable `shadow_blur_radius` in `LightingEngine`. By default, this variable is set to 5. 
 
@@ -20,10 +20,10 @@ Shadow softness is given by the variable `shadow_blur_radius` in `LightingEngine
 lights_engine.set_aomap_filter((pl2d.NEAREST, pl2d.NEAREST))
 ```
 
-## How can I use a camera together with the lighting engine?
+# How can I use a camera together with the lighting engine?
 
 TODO
 
-## Does the alpha value of a light's color matter?
+# Does the alpha value of a light's color matter?
 
 TODO
