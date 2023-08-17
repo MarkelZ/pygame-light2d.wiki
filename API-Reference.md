@@ -1,3 +1,9 @@
+The package provides three classes:
+
+- [LightingEngine](https://github.com/MarkelZ/pygame-light2d/wiki/API-Reference#lightingengine-class)
+- [PointLight](https://github.com/MarkelZ/pygame-light2d/wiki/API-Reference#pointlight-class)
+- [Hull](https://github.com/MarkelZ/pygame-light2d/wiki/API-Reference#hull-class)
+
 # LightingEngine (class)
 A class for managing lighting effects within a Pygame environment.
 
