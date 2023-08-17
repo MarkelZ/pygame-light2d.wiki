@@ -102,3 +102,41 @@ Set the aomap's filter.
 
 Args:
 - `filter (tuple[Constant, Constant])`: The filter to apply to the texture, can be `NEAREST` or `LINEAR`.
+
+## Attributes
+
+### `lights (list[PointLight])`
+
+List of all lights.
+
+- Example 1:
+  
+  Add a new light to the engine `lighting_engine` at position (100, 100):
+  ```py
+  light = PointLight(position=(100, 100))
+  lighting_engine.lights.append(light)
+  ```
+
+- Example 2:
+
+  Remove all the lights:
+  ```py
+  lighting_engine.lights.clear()
+  ```
+  
+  Alternatively, you can do:
+  ```py
+  lighting_engine.lights = []
+  ```
+
+### `hulls (list[Hull])`
+
+List of hulls.
+
+### `shadow_blur_radius (int)`
+
+Gaussian blur radius used for shadow softening. Check out [How to get harder/softer shadows?](https://github.com/MarkelZ/pygame-light2d/wiki/FAQ#how-to-get-hardersofter-shadows) for more info.
+
+### `ctx (moderngl.Context)`
+
+moderngl context used for the lighting. This attribute should not be accessed in the normal use case of the lighting engine, but it is still accessible because it may be helpful in some specific situations, such as for debugging.
