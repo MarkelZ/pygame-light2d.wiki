@@ -10,7 +10,7 @@ For the light map, the lights are rendered one at a time. A [double buffer](http
 
 Before rendering the lights, we send all the hull vertex coordinates to the [light's shader program](https://github.com/MarkelZ/pygame-light2d/blob/main/src/pygame_light2d/fragment_light.glsl) using an [SSBO](https://www.khronos.org/opengl/wiki/Shader_Storage_Buffer_Object). Since all the lights share the same hulls, this information is sent only once per render.
 
-For rendering a light and its shadows, we use the [light's shader program](https://github.com/MarkelZ/pygame-light2d/blob/main/src/pygame_light2d/fragment_light.glsl). A [fragment shader](https://www.khronos.org/opengl/wiki/Fragment_Shader) allows us to tell OpenGL how to process each individual pixel.
+For rendering a light and its shadows, we use the [light's fragment shader program](https://github.com/MarkelZ/pygame-light2d/blob/main/src/pygame_light2d/fragment_light.glsl). A [fragment shader](https://www.khronos.org/opengl/wiki/Fragment_Shader) allows us to tell OpenGL how to process each individual pixel.
 
 A light's fragment shader does the following for calculating the light value of a given pixel:
 1. Consider the line segment from the light source to the pixel.
