@@ -1,6 +1,6 @@
 To understand how the lighting engine works, let's first make clear _what exactly_ the engine must do.
 
-The engine has three layers: a background, a light map, and a foreground. The user can render the game objects in the background, then ask the engine to render the light map, and finally the user can also render game objects that do not need lighting in the foreground (such as the HUD). Finally, the engine should combine all three layers and display it on the screen.
+The engine has three layers: a background, a light map, and a foreground. The user can render the game objects in the background, then ask the engine to render the light map, and finally the user can also render game objects that do not need lighting in the foreground (such as the HUD). Finally, the engine should combine all three layers and display it on the screen. All of this happens in the [render call of LightingEngine](https://github.com/MarkelZ/pygame-light2d/wiki/API-Reference#render).
 
 For all three layers, OpenGL [FBOs](https://www.khronos.org/opengl/wiki/Framebuffer_Object) are used. There are also some intermediate layers used for rendering, such as a double buffer object for incrementally rendering the lights.
 
@@ -13,12 +13,15 @@ Before rendering the lights, we send all the hull vertex coordinates to the [lig
 For rendering a light and its shadows, we use the [light's shader program](https://github.com/MarkelZ/pygame-light2d/blob/main/src/pygame_light2d/fragment_light.glsl). A [fragment shader](https://www.khronos.org/opengl/wiki/Fragment_Shader) allows us to tell OpenGL how to process each individual pixel.
 
 A light's fragment shader does the following for calculating the light value of a given pixel:
-1. Draw a line segment from the pixel to the light source.
+1. Consider the line segment from the light source to the pixel.
 2. If the line segment intersects the boundary of a hull, it is **ocluded**.
-3. If the pixel is ocluded, do not brighten up the pixel because it lays on the shadow.
+3. If the pixel is ocluded, do not brighten up the pixel because it lays in the shadow.
 4. If the pixel is not ocluded, brighten up the pixel. 
     - To determine how bright the pixel should be, use the distance from the light source's location to the pixel's location.
     - Calculate the brightness with a cubic spline, so that it fades smoothly until the brightness becomes 0 when the distance reaches the radius of the light.
     - Multiply the brightness value with the color of the light.
     - Blend the resulting color with all the other lights **additively**.
 
+Once all the brightness values are computed in the light double buffer, the engine applies Gaussian blur to soften the shadows. The result is stored in an intermediate layer called `aomap` (ambient occlusion map).
+
+Finally, the engine merges the background layer with the aomap with **multiplicative** blending, and then overlays the foreground layer.
