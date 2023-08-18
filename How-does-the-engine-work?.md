@@ -1,1 +1,20 @@
-High-level explanation.
+To understand how the lighting engine works, let's first make clear _what exactly_ the engine must do.
+
+The engine has three layers: a background, a light map, and a foreground. The user can render the game objects in the background, then ask the engine to render the light map, and finally the user can also render game objects that do not need lighting in the foreground (such as the HUD). Finally, the engine should combine all three layers and display it on the screen.
+
+For all three layers, OpenGL [FBOs](https://www.khronos.org/opengl/wiki/Framebuffer_Object) are used. There are also some intermediate layers used for rendering, such as a double buffer object for incrementally rendering the lights.
+
+Rendering textures onto the background and foreground layers is straight-forward. The FBO corresponding to the layer is set as the target and the texture is rendered with a dummy shader and a [VBO](https://www.khronos.org/opengl/wiki/Vertex_Specification#Vertex_Buffer_Object) corresponding to the location of the texture in said layer.
+
+For the light map, the lights are rendered one at a time. A [double buffer](https://github.com/MarkelZ/pygame-light2d/blob/main/src/pygame_light2d/double_buff.py) is used to merge a single light's light map with the rest of the lights. 
+
+Before rendering the lights, we send all the hull vertex coordinates to the [light's shader program](https://github.com/MarkelZ/pygame-light2d/blob/main/src/pygame_light2d/fragment_light.glsl) using a [SSBO](https://www.khronos.org/opengl/wiki/Shader_Storage_Buffer_Object). Since all the lights share the same hulls, this information is sent only once per render.
+
+For rendering a light and its shadows, we use the [light's shader program](https://github.com/MarkelZ/pygame-light2d/blob/main/src/pygame_light2d/fragment_light.glsl). A [fragment shader](https://www.khronos.org/opengl/wiki/Fragment_Shader) allows us to tell OpenGL how to process each individual pixel.
+
+A light's fragment shader does the following for calculating the light value of a given pixel:
+1. Draw a line segment from the pixel to the light source.
+2. If the line segment intersects the boundary of a hull, it is **ocluded**.
+3. If the pixel is ocluded, do not brighten up the pixel because it lays on the shadow.
+4. If the pixel is not ocluded, brighten up the pixel. 
+   4.1 To determine how bright the pixel should be, use a cubic spline $p$
