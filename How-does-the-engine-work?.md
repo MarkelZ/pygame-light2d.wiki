@@ -22,6 +22,6 @@ A light's fragment shader does the following for calculating the light value of 
     - Multiply the brightness value with the color of the light.
     - Blend the resulting color with all the other lights **additively**.
 
-Once all the brightness values are computed in the light double buffer, the engine applies Gaussian blur to soften the shadows. The result is stored in an intermediate layer called `aomap` (ambient occlusion map).
+Once all the brightness values are computed in the light double buffer, the engine applies Gaussian blur to soften the shadows. The result is stored in an intermediate layer using an FBO called `aomap` (ambient occlusion map).
 
 Finally, the engine merges the background layer with the aomap with **multiplicative** blending, and then overlays the foreground layer.
