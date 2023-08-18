@@ -1,4 +1,4 @@
-This section covers two different ways to add lighting effects to an already existing project, [Method 1](Method 1) and [Method 2](Method 2).
+This section covers two different ways to add lighting effects to an already existing project, [Method 1](https://github.com/MarkelZ/pygame-light2d/wiki/Adding-lights-to-an-existing-project#method-1) and [Method 2](https://github.com/MarkelZ/pygame-light2d/wiki/Adding-lights-to-an-existing-project#method-2).
 
 # Method 1
 
