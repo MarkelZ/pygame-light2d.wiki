@@ -17,8 +17,8 @@ A light's fragment shader does the following for calculating the light value of 
 2. If the line segment intersects the boundary of a hull, it is **ocluded**.
 3. If the pixel is ocluded, do not brighten up the pixel because it lays on the shadow.
 4. If the pixel is not ocluded, brighten up the pixel. 
-    4.1 To determine how bright the pixel should be, use the distance from the light source's location to the pixel's location.
-    4.2 Calculate the brightness with a cubic spline, so that it fades smoothly until the brightness becomes 0 when the distance reaches the radius of the light.
-    4.3 Multiply the brightness value with the color of the light.
-    4.4 Blend the resulting color with all the other lights **additively**.
+    - To determine how bright the pixel should be, use the distance from the light source's location to the pixel's location.
+    - Calculate the brightness with a cubic spline, so that it fades smoothly until the brightness becomes 0 when the distance reaches the radius of the light.
+    - Multiply the brightness value with the color of the light.
+    - Blend the resulting color with all the other lights **additively**.
 
