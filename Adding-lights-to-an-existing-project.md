@@ -22,7 +22,15 @@ Here, we set the native resolution to `screen_res`, which means that coordinates
 
 We also initialize the light map to a resolution 2.5x lower than the screen, to get softer shadows and to have the lights render faster.
 
-We can add lights and hulls at any moment during runtime. For example, let's add a light with blue color:
+You can specify the ambient light:
+
+```py
+lights_engine.set_ambient(128, 128, 128, 128)
+```
+
+You can add lights and hulls at any moment during runtime by modifying the `lights_engine.lights` and `lights_engine.hulls` lists. Since they are lists, you can perform any list operation on them.
+
+For example, let's add a light with blue color:
 
 ```py
 light = PointLight(position=(100, 100), power=1., radius=250)
