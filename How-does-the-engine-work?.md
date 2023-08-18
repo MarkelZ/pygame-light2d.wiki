@@ -1,6 +1,6 @@
 To understand how the lighting engine works, let's first make clear _what exactly_ the engine must do.
 
-The engine has three layers: a background, a light map, and a foreground. The user can draw the game objects in the background, which is affected by lighting, and they can also draw game objects that do not need lighting in the foreground (such as the HUD). Afterwards, the engine must generate the light map and combine all three layers before displaying it on the screen, which is done in the [render call of LightingEngine](https://github.com/MarkelZ/pygame-light2d/wiki/API-Reference#render).
+The engine has three layers: a background, a light map, and a foreground. The user can draw the game objects in the background, which is affected by lighting, and they can also draw game objects that do not need lighting in the foreground (such as the HUD). Afterwards, the engine must generate the light map and combine all three layers before displaying it on the screen, which is done in the [render](https://github.com/MarkelZ/pygame-light2d/wiki/API-Reference#render) call of the lighting engine.
 
 For all three layers, OpenGL [FBOs](https://www.khronos.org/opengl/wiki/Framebuffer_Object) are used. There are also some intermediate layers used for rendering, such as a double buffer object for incrementally rendering the lights.
 
