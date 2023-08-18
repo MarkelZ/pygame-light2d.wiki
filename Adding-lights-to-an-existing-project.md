@@ -1,5 +1,7 @@
 This section covers two different ways to add lighting effects to an already existing project, [Method 1](https://github.com/MarkelZ/pygame-light2d/wiki/Adding-lights-to-an-existing-project#method-1) and [Method 2](https://github.com/MarkelZ/pygame-light2d/wiki/Adding-lights-to-an-existing-project#method-2).
 
+It is assumed that you have alreadt installed `pygame-light2d`. If not, please follow the instructions in the [README](https://github.com/MarkelZ/pygame-light2d/).
+
 # Method 1
 
 This method requires minimal changes to the source code of the project, but it will a bit more inefficient (around 4 ms) than the second method.
