@@ -4,7 +4,7 @@ The engine has three layers: a background, a light map, and a foreground. The us
 
 For all three layers, OpenGL [FBOs](https://www.khronos.org/opengl/wiki/Framebuffer_Object) are used. There are also some intermediate layers used for rendering, such as a double buffer object for incrementally rendering the lights.
 
-Rendering textures onto the background and foreground layers is straight-forward. The FBO corresponding to the layer is set as the target and the texture is rendered with a dummy shader and a [VBO](https://www.khronos.org/opengl/wiki/Vertex_Specification#Vertex_Buffer_Object) corresponding to the location of the texture in said layer.
+Rendering textures in the background and foreground layers is straight-forward. The FBO corresponding to the layer is set as the target and the texture is rendered with a dummy shader and a [VBO](https://www.khronos.org/opengl/wiki/Vertex_Specification#Vertex_Buffer_Object) corresponding to the location of the texture in said layer.
 
 For the light map, the lights are rendered one at a time. A [double buffer](https://github.com/MarkelZ/pygame-light2d/blob/main/src/pygame_light2d/double_buff.py) is used to merge a single light's light map with the rest of the lights. 
 
