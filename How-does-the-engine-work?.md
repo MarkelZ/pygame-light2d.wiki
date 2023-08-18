@@ -8,7 +8,7 @@ Rendering textures onto the background and foreground layers is straight-forward
 
 For the light map, the lights are rendered one at a time. A [double buffer](https://github.com/MarkelZ/pygame-light2d/blob/main/src/pygame_light2d/double_buff.py) is used to merge a single light's light map with the rest of the lights. 
 
-Before rendering the lights, we send all the hull vertex coordinates to the [light's shader program](https://github.com/MarkelZ/pygame-light2d/blob/main/src/pygame_light2d/fragment_light.glsl) using a [SSBO](https://www.khronos.org/opengl/wiki/Shader_Storage_Buffer_Object). Since all the lights share the same hulls, this information is sent only once per render.
+Before rendering the lights, we send all the hull vertex coordinates to the [light's shader program](https://github.com/MarkelZ/pygame-light2d/blob/main/src/pygame_light2d/fragment_light.glsl) using an [SSBO](https://www.khronos.org/opengl/wiki/Shader_Storage_Buffer_Object). Since all the lights share the same hulls, this information is sent only once per render.
 
 For rendering a light and its shadows, we use the [light's shader program](https://github.com/MarkelZ/pygame-light2d/blob/main/src/pygame_light2d/fragment_light.glsl). A [fragment shader](https://www.khronos.org/opengl/wiki/Fragment_Shader) allows us to tell OpenGL how to process each individual pixel.
 
