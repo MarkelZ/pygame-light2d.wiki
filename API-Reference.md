@@ -184,7 +184,7 @@ Returns:
 
 ### `position (tuple[float, float])`
 
-Position of the light source.
+Position of the light source in native coordinates (relative to the native resolution).
 
 ### `power (float)`
 
