@@ -13,11 +13,14 @@ import pygame_light2d as pl2d
 from pygame_light2d import LightingEngine, PointLight, Hull
 ```
 
-After initializing `pygame` with a given screen resolution `screen_res`, initialize the lighting engine:
+After initializing `pygame`, remove the line of code that creates the window with `pygame.display.set_mode(...)`. The engine will do this for you with the appropriate OpenGL settings.
+
+Now, initialize the lighting engine with the screen resolution `screen_res`:
 
 ```py
+screen_res = (1280, 720)
 lights_engine = LightingEngine(
-    native_res=screen_res, lightmap_res=(int(screen_width/2.5), int(screen_height/2.5)))
+    screen_res=screen_res, native_res=screen_res, lightmap_res=(int(screen_res[0]/2.5), int(screen_res[1]/2.5)))
 ```
 
 Here, we set the native resolution to `screen_res`, which means that coordinates will be given in screen coordinates, such as the position of a light or the area where you want to render a sprite. 
