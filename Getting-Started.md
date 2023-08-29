@@ -12,21 +12,19 @@ import pygame_light2d as pl2d
 from pygame_light2d import LightingEngine, PointLight, Hull
 ```
 
-Now initialize `pygame` with a 720p resolution:
+Now initialize `pygame`:
 
 ```py
 pygame.init()
-
-screen_res = (1280, 720)
-pygame.display.set_mode(screen_res)
 ```
 
-Now we will create a lighting engine with a native resolution of 320x180:
+We will create a lighting engine with a screen resolution of 1280x720, a native resolution of 320x180, and a light map resolution of 320x180:
 
 ```py
+screen_res = (1280, 720)
 native_res = (320, 180)
 lights_engine = LightingEngine(
-    native_res=native_res, lightmap_res=native_res)
+    screen_res=screen_res, native_res=native_res, lightmap_res=native_res)
 ```
 
 The game scene will be rendered at the native resolution and then scaled to fit the screen resolution.
