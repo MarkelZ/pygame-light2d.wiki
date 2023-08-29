@@ -1,6 +1,6 @@
 This section covers two different ways to add lighting effects to an already existing project, [Method 1](https://github.com/MarkelZ/pygame-light2d/wiki/Adding-lights-to-an-existing-project#method-1) and [Method 2](https://github.com/MarkelZ/pygame-light2d/wiki/Adding-lights-to-an-existing-project#method-2).
 
-It is assumed that you have alreadt installed `pygame-light2d`. If not, please follow the instructions in the [README](https://github.com/MarkelZ/pygame-light2d/).
+It is assumed that you have already installed `pygame-light2d`. If not, please follow the instructions in the [README](https://github.com/MarkelZ/pygame-light2d/).
 
 # Method 1
 
@@ -13,7 +13,7 @@ import pygame_light2d as pl2d
 from pygame_light2d import LightingEngine, PointLight, Hull
 ```
 
-After initializing `pygame`, remove the line of code that creates the window with `pygame.display.set_mode(...)`. The engine will do this for you with the appropriate OpenGL settings.
+After initializing `pygame` with `pygame.init()`, remove the line of code that creates the window with `pygame.display.set_mode(...)`. The engine will do this for you with the appropriate OpenGL settings.
 
 Now, initialize the lighting engine with the screen resolution `screen_res`:
 
@@ -126,18 +126,21 @@ import pygame_light2d as pl2d
 from pygame_light2d import LightingEngine, PointLight, Hull
 ```
 
-After initializing `pygame` with a given screen resolution `screen_res`, initialize the lighting engine:
+After initializing `pygame` with `pygame.init()`, remove the line of code that creates the window with `pygame.display.set_mode(...)`. The engine will do this for you with the appropriate OpenGL settings.
+
+Now, initialize the lighting engine with the screen resolution `screen_res`:
 
 ```py
+screen_res = (1280, 720)
 lights_engine = LightingEngine(
-    native_res=screen_res, lightmap_res=(int(screen_width/2.5), int(screen_height/2.5)))
+    screen_res=screen_res, native_res=screen_res, lightmap_res=(int(screen_res[0]/2.5), int(screen_res[1]/2.5)))
 ```
 
 Here, we set the native resolution to `screen_res`, which means that coordinates will be given in screen coordinates, such as the position of a light or the area where you want to render a sprite. 
 
 We also initialize the light map to a resolution 2.5x lower than the screen, to get softer shadows and to have the lights render faster.
 
-If you want a pixel-art game, you can set the native resolution of the engine to the native resolution of your game, and then the engine will stretch the scene to fit the screen. So, if your game's native resolution is 320x180 and you initialize the pygame screen to be 1280x720, the game scene will be rendered at 320x180 and stretched to fit the 1280x720 screen, creating 4x4 pixels.
+If you want a pixel-art game, you can set the native resolution of the engine to the native resolution of your game, and then the engine will stretch the scene to fit the screen. So, if your game's native resolution is 320x180 and you initialize the `pygame` screen to be 1280x720, the game scene will be rendered at 320x180 and stretched to fit the 1280x720 screen, creating 4x4 pixels.
 
 You can specify the ambient light:
 
