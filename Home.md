@@ -1,4 +1,4 @@
-Welcome to the `pygame-light2d` wiki!
+Welcome to the Pygame Light 2D wiki!
 
 - [Adding lights to an existing project](https://github.com/MarkelZ/pygame-light2d/wiki/Adding-lights-to-an-existing-project)
 - [API Reference](https://github.com/MarkelZ/pygame-light2d/wiki/API-Reference)
