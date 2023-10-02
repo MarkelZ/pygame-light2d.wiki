@@ -73,19 +73,25 @@ At the very end of the draw, after you are done drawing things onto some surface
 
 We will add code for rendering lights right before the `pygame` display update call.
 
-First, convert the surface to an OpenGL texture:
+First, convert the surface to a temporary OpenGL texture:
 
 ```py
 tex = lights_engine.surface_to_texture(surface)
 ```
 
-Now you have to render the texture `tex` at the background. Textures appearing in the background will be affected by the lights and shadows, whereas foreground textures appear in full brightness, unaffected by the lighting.
+Now you have to render the texture `tex` to the background layer. Textures appearing in the background will be affected by the lights and shadows, whereas foreground textures appear in full brightness, unaffected by the lighting.
 
 ```py
 lights_engine.render_texture(
     tex, pl2d.BACKGROUND,
     pygame.Rect(0, 0, tex.width, tex.height),
     pygame.Rect(0, 0, tex.width, tex.height))
+```
+
+Once the temporary texture is rendered to the background layer, you need to release its data:
+
+```py
+tex.release()
 ```
 
 Now we can render the lights:
@@ -188,13 +194,16 @@ You may also be drawing primitive shapes as pygame surfaces. For example, if you
 image = pygame.Surface([width, height])
 color = (255, 0, 0)
 image.fill(color)
+pygame.draw.circle(surface, color, pos, radius)
 ```
 
-In that case, you need to convert the pygame surface to an OpenGL texture:
+In that case, you need to convert the pygame surface to a **temporary** OpenGL texture:
 
 ```py
 image = lights_engine.surface_to_texture(pygame_image)
 ```
+
+Since this texture is temporary, you will need to manually free its data after rendering it. We will tell you how to do it later in this tutorial. It is important to note that you only need to free the data if the texture is temporary, in other words, if it is only useful for one game frame and it should be disposed afterwards. 
 
 In the game loop, at the beginning of your draw call, before you start drawing anything, the lighting engine's surfaces should be cleared:
 
@@ -224,13 +233,11 @@ If you want the sprite to not be affected by the lighting, such as an HUD elemen
 lights_engine.render_texture(image, pl2d.FOREGROUND, dest, area)
 ```
 
-For drawing primitives, such as
+If the texture that you drew is temporary, you need to free its data as we mentioned earlier. To do so, call `release`:
 
 ```py
-pygame.draw.circle(surface, ...)
+image.release()
 ```
-
-You need to convert it into an OpenGL texture with `surface_to_texture` and then render it with `render_texture`.
 
 At the very end of the draw, you may currently update the display with either `pygame.display.flip` or `pygame.display.update`.
 
