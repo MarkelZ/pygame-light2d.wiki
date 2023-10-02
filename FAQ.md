@@ -27,3 +27,19 @@ TODO
 # Does the alpha value of a light's color matter?
 
 TODO
+
+# I have a memory leak, how can I fix it?
+
+One way that memory leaks are commonly introduced with this engine is by forgetting to free the data of a temporary texture.
+
+For example, if you want to render some text onto the screen to show the FPS of the game, you may be doing this:
+
+1. Use `pygame` to draw text with the current FPS on a `Surface` object.
+2. Turn the `Surface` object into a OpenGL `Texture` object using this engine's `surface_to_texture` function.
+3. Render the texture with the engine's `render_texture` method.
+
+Since you are creating a new texture in every single frame of the game, you will have a memory leak unless you free the data of the temporary textures. To do so, you need to call `release` on the texture after you render it:
+
+```py
+texture.release()
+```
